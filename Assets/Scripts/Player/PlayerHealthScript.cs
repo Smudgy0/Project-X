@@ -56,6 +56,10 @@ public class PlayerHealthScript : MonoBehaviour
             Debug.Log("HitDeathBarrier");
             TakeDamage(playerhealth);
         }
+        if (collision.tag == "EnemyBullet")
+        {
+            TakeDamage(collision.GetComponent<EnemyBulletScript>().bulletDamage);
+        }
     }
 
     public void TakeDamage(int damage)

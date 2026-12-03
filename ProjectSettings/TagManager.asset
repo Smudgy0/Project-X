@@ -14,6 +14,7 @@ TagManager:
   - LevelEnd
   - Destructable
   - Bullet
+  - EnemyBullet
   layers:
   - Default
   - TransparentFX

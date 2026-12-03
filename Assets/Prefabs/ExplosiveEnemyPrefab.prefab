@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6690861099128882596}
   - component: {fileID: 230573830925442107}
   m_Layer: 0
-  m_Name: z-Sprite
+  m_Name: EX-Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -110,7 +110,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!1 &4141830142654183369
+--- !u!1 &3153293669948404710
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -118,29 +118,76 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5907575065676649209}
-  m_Layer: 0
-  m_Name: RightCheck
+  - component: {fileID: 3185796744159385428}
+  - component: {fileID: 4626545778838248764}
+  m_Layer: 8
+  m_Name: EnemyCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5907575065676649209
+--- !u!4 &3185796744159385428
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4141830142654183369}
+  m_GameObject: {fileID: 3153293669948404710}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.53, y: -0.5, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8410057018814177069}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &4626545778838248764
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3153293669948404710}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &4623706646441154383
 GameObject:
   m_ObjectHideFlags: 0
@@ -151,10 +198,10 @@ GameObject:
   m_Component:
   - component: {fileID: 529981467640617404}
   - component: {fileID: 2979401232880650601}
-  - component: {fileID: 1173080458651937403}
+  - component: {fileID: 5376398231480354119}
   m_Layer: 0
-  m_Name: z-DamageBox
-  m_TagString: ZombieAttack
+  m_Name: EX-DamageBox
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -168,8 +215,8 @@ Transform:
   m_GameObject: {fileID: 4623706646441154383}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.691, y: 0, z: 0}
-  m_LocalScale: {x: 0.35, y: 0.95, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8410057018814177069}
@@ -218,9 +265,9 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 3, y: 3}
   m_EdgeRadius: 0
---- !u!114 &1173080458651937403
+--- !u!114 &5376398231480354119
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -229,10 +276,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 4623706646441154383}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f6b7a4cbe965ca4a90e316c3f88933b, type: 3}
+  m_Script: {fileID: 11500000, guid: 074c287faa0c3744f904954644a815e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 1
+  PlayerInRange: {fileID: 0}
+  EEM: {fileID: 0}
+  DamageToDo: 2
+  KaboomTimer: 3
 --- !u!1 &5800000665488182151
 GameObject:
   m_ObjectHideFlags: 0
@@ -243,7 +293,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1147104748866212677}
   m_Layer: 0
-  m_Name: LeftCheck
+  m_Name: GroundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -258,7 +308,7 @@ Transform:
   m_GameObject: {fileID: 5800000665488182151}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.53, y: -0.5, z: 0}
+  m_LocalPosition: {x: 0, y: -0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -308,7 +358,7 @@ GameObject:
   - component: {fileID: 2450448990110327373}
   - component: {fileID: 6627560942491166133}
   - component: {fileID: 4011814061916664016}
-  - component: {fileID: 6320301718195943014}
+  - component: {fileID: 7059113797902049189}
   m_Layer: 8
   m_Name: ZombieMovement
   m_TagString: Enemy
@@ -332,7 +382,7 @@ Transform:
   - {fileID: 734283982899936091}
   - {fileID: 529981467640617404}
   - {fileID: 1147104748866212677}
-  - {fileID: 5907575065676649209}
+  - {fileID: 3185796744159385428}
   m_Father: {fileID: 7785391777518775626}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &2450448990110327373
@@ -424,7 +474,7 @@ MonoBehaviour:
   EnemyType: {fileID: 11400000, guid: 1b0588cdbfd2c4e4ea01eaba0464eb72, type: 2}
   MyHealth: 0
   MyAnim: {fileID: 230573830925442107}
---- !u!114 &6320301718195943014
+--- !u!114 &7059113797902049189
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -433,17 +483,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 8863182360249591119}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b7c36b062f69ce94cb7ba7337ab4fc05, type: 3}
+  m_Script: {fileID: 11500000, guid: cbe1c5aac4433c74986fa8a8731e6cf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   zombieMoveSpeed: 0
   zombieMoveSpeedY: 0
   zombieMoveDirection: 0
   zombieMoveDirectionY: 0
-  myAttackBox: {fileID: 4623706646441154383}
-  MyHealth: 5
+  myExplosiveBox: {fileID: 4623706646441154383}
+  MyHealth: 0
   chosenEnemy: 0
   AviableEnemys:
-  - {fileID: 11400000, guid: 1b0588cdbfd2c4e4ea01eaba0464eb72, type: 2}
+  - {fileID: 11400000, guid: 3608d7ee6bb899d4f8166460434b0dc9, type: 2}
+  EnemyType: {fileID: 0}
   SR: {fileID: 6690861099128882596}
   Playerloc: {fileID: 0}
+  CanHitKaboomOn: {fileID: 0}
+  groundCheckRadius: 1
+  groundCheckObject: {fileID: 1147104748866212677}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  isGrounded: {fileID: 0}
+  CanMove: 0

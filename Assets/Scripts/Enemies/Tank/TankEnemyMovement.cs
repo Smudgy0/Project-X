@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -26,6 +27,13 @@ public class TankEnemyMovement : MonoBehaviour
     public PlayerHealthScript Playerloc;
 
     private Rigidbody2D rb;
+
+    // GroundChecker
+    public float groundCheckRadius;
+    public Transform groundCheckObject;
+    public LayerMask groundMask;
+    public Collider2D isGrounded;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -47,6 +55,8 @@ public class TankEnemyMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        isGrounded = Physics2D.OverlapCircle(groundCheckObject.position, groundCheckRadius, groundMask);
+
         // if dead, die.
 
         if (MyHealth <= 0)
@@ -91,11 +101,20 @@ public class TankEnemyMovement : MonoBehaviour
     private void FixedUpdate()
     {
 
-        //rb.linearVelocityY = 0;
-        //rb.linearVelocityX = zombieMoveDirection * zombieMoveSpeed;
+        if (isGrounded != null)
+        {
+            rb.gravityScale = 0;
 
-        rb.linearVelocityX = zombieMoveDirection * zombieMoveSpeed;
-        rb.linearVelocityY = zombieMoveDirectionY * zombieMoveSpeedY;
+            rb.linearVelocityX = zombieMoveDirection * zombieMoveSpeed;
+            rb.linearVelocityY = zombieMoveDirectionY * zombieMoveSpeedY;
+        } // If Kabooming, stop moving.
+        else
+        {
+            rb.linearVelocityX = 0;
+            rb.linearVelocityY = 0;
+
+            rb.gravityScale = 1;
+        }
     }
 
     public void Flip(int moveDirection)
