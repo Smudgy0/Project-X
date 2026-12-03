@@ -324,6 +324,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerMoveSpeed: 4
+  playerRunSpeed: 0
   PlayerJumpHeight: 6
   playerJumpOffset: 0
   myHeight: 0
@@ -353,7 +354,9 @@ MonoBehaviour:
   Confiner: {fileID: 0}
   RespawnCameraContainer: {fileID: 0}
   Camera: {fileID: 0}
-  currentPoints: 0
+  scoreSystem: {fileID: 0}
+  bullet: {fileID: 0}
+  attackChecker: {fileID: 0}
 --- !u!114 &7986306265669205844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -622,6 +625,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 31a87a8c-aec3-4be2-addd-6b2fbf019e7d
     m_ActionName: 'Player/Interact[/Keyboard/e]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 614ac395-3747-4de5-a8d8-0b95b3f05177
+    m_ActionName: 'Player/OpenMenu[/Keyboard/enter]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 3752ebc4-c8af-474b-8ec8-4b6e22d97f93
+    m_ActionName: 'Player/NavigateMenu[/Keyboard/w]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 6a3076ca-4b4f-4fce-80d4-b8b44940d3d4
+    m_ActionName: 'Player/Select[/Mouse/leftButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 631dce9a-eab6-4484-8198-c4adcea3cc56
+    m_ActionName: 'Player/ExitMenu[/Keyboard/backspace]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -674,6 +693,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerDamage: 1
+  playerIncreasedDamage: 0
   PM: {fileID: 1849852944213852293}
   meleePoint: {fileID: 2711105970841658971}
   acceptedTargets:
@@ -682,9 +702,9 @@ MonoBehaviour:
   shootingPoint: {fileID: 13335999372904821}
   bulletPrefab: {fileID: 5100879715561265885, guid: 2c7a7ab15772bae4c94c450b918d9b3e, type: 3}
   currentAmmo: 0
-  maxAmmo: 0
+  maxAmmo: 5
   minAmmo: 0
-  reloadTime: 0
+  reloadTime: 2
   PSA: {fileID: 0}
 --- !u!1 &4950695932218477534
 GameObject:

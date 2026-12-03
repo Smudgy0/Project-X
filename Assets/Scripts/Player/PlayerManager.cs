@@ -56,11 +56,15 @@ public class PlayerManager : MonoBehaviour
     public Collider2D RespawnCameraContainer;
     public CinemachineCamera Camera;
 
-
-    public int currentPoints;
+    public ScoreSystem scoreSystem;
+    public Bullet bullet;
+    public AttackChecker attackChecker;
 
     private void Awake()
     {
+        scoreSystem = FindAnyObjectByType<ScoreSystem>();
+        bullet = FindAnyObjectByType<Bullet>();
+        attackChecker = FindAnyObjectByType<AttackChecker>();
         GUIM = FindAnyObjectByType<GameUIManager>();
         PSA = GetComponentInChildren <PlayerSpirteAnimator>();
     }
@@ -221,15 +225,47 @@ public class PlayerManager : MonoBehaviour
             LandOnGround();
         }
 
-        if(collision.tag == "LevelEnd")
+        if (collision.tag == "LevelEnd")
         {
-            PlayerPrefs.SetInt("highScore", currentPoints);
+            PlayerPrefs.SetInt("highScore", scoreSystem.currentPoints);
             PlayerPrefs.Save();
+        }
+
+        if (collision.tag == "SpeedBoost")
+        {
+            PlayerMoveSpeed = 16f;
+            StartCoroutine(SpeedDelay());
+        }
+
+        if (collision.tag == "DamageBoost")
+        {
+            attackChecker.playerDamage = 2;
+            bullet.bulletDamage = 2;
+            StartCoroutine(DamageDelay());
+        }
+
+        if (collision.gameObject.tag == "Collect")
+        {
+            scoreSystem.currentPoints += 50;
+            Destroy(collision.gameObject);
         }
     }
 
     private void OnDrawGizmos()
     {
         Gizmos.DrawWireSphere(groundCheckObject.position, groundCheckRadius);
+    }
+
+    IEnumerator SpeedDelay()
+    {
+        yield return new WaitForSeconds(5);
+        PlayerMoveSpeed = 8f;
+    }
+
+    IEnumerator DamageDelay()
+    {
+        yield return new WaitForSeconds(5);
+        bullet.bulletDamage = 1;
+        attackChecker.playerDamage = 1;
     }
 }
