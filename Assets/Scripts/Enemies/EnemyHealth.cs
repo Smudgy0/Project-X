@@ -5,6 +5,7 @@ public class EnemyHealth : MonoBehaviour
     public ScoreSystem scoreSystem;
     public EnemyStats EnemyType;
     public int MyHealth;
+    public int ScoreGivenOnDeath;
 
     public Animator MyAnim;
 
@@ -33,7 +34,7 @@ public class EnemyHealth : MonoBehaviour
     {
         if(MyHealth <= 0)
         {
-            scoreSystem.currentPoints += 100;
+            scoreSystem.currentPoints += ScoreGivenOnDeath;
             Debug.Log("score went up");
             Destroy(this.gameObject);
         }

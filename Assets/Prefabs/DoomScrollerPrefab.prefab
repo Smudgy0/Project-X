@@ -519,6 +519,7 @@ MonoBehaviour:
   scoreSystem: {fileID: 0}
   EnemyType: {fileID: 11400000, guid: 1b0588cdbfd2c4e4ea01eaba0464eb72, type: 2}
   MyHealth: 0
+  ScoreGivenOnDeath: 100
   MyAnim: {fileID: 230573830925442107}
 --- !u!114 &6090430465062405333
 MonoBehaviour:

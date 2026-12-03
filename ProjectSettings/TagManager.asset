@@ -17,6 +17,7 @@ TagManager:
   - EnemyBullet
   - SpeedBoost
   - DamageBoost
+  - Interaction
   layers:
   - Default
   - TransparentFX
