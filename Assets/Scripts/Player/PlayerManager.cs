@@ -2,6 +2,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Cinemachine;
+using Unity.Android.Gradle.Manifest;
+using UnityEditor.Rendering.LookDev;
 
 public class PlayerManager : MonoBehaviour
 {
@@ -100,12 +102,16 @@ public class PlayerManager : MonoBehaviour
 
     public void OnMove(InputAction.CallbackContext value)
     {
-        if (isDead == true) { return;}
-        MovementDirection = value.ReadValue<Vector2>();
-        if (MovementDirection != Vector2.zero)
+        if(value.performed)
         {
-            facingDirection = MovementDirection;
+            if (isDead == true) { return; }
+            MovementDirection = value.ReadValue<Vector2>();
+            if (MovementDirection != Vector2.zero)
+            {
+                facingDirection = MovementDirection;
+            }
         }
+        if (value.canceled) { MovementDirection = value.ReadValue<Vector2>(); return; }
     }
 
     public void ResetMovementValues()
@@ -159,6 +165,9 @@ public class PlayerManager : MonoBehaviour
     private void FixedUpdate()
     {
         if (isDead == true) { return; }
+
+        if (!isGrounded && !isJumping) { rb.gravityScale = 1; rb.linearVelocity = new Vector2(0, 0); return; }
+        if(isGrounded && !isJumping) { rb.gravityScale = 0; }
 
         if (!isJumping)
         {

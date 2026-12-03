@@ -36,7 +36,10 @@ public class GameUIManager : MonoBehaviour
     public void OpenDeathScreenUi()
     {
         PM.isDead = true;
-        if(PHS.PLives == 0) { Lose(); return; }
+        PM.rb.linearVelocityX = 0;
+        PM.rb.linearVelocityY = 0;
+        PM.isJumping = false;
+        if (PHS.PLives == 0) { Lose(); return; }
         ContinueTimer = 10;
         ContinueScreen.SetActive(true);
         InvokeRepeating("Countdown", 1, 1);
@@ -51,6 +54,9 @@ public class GameUIManager : MonoBehaviour
         PHS.PLives -= 1;
         PHS.playerhealth = PHS.maxPlayerhealth;
         PHS.transform.position = PHS.RespawnPoint.position;
+        PM.rb.linearVelocityX = 0;
+        PM.rb.linearVelocityY = 0;
+        PM.isJumping = false;
         PM.Confiner.BoundingShape2D = PM.RespawnCameraContainer;
     }
 

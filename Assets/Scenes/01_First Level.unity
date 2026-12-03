@@ -34961,13 +34961,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerObject (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6766416584268732628, guid: e96ff3416bb517e44b75eed3d8838473, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6774328854279030292, guid: e96ff3416bb517e44b75eed3d8838473, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.8
+      value: 12.17
       objectReference: {fileID: 0}
     - target: {fileID: 6774328854279030292, guid: e96ff3416bb517e44b75eed3d8838473, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -41.5
+      value: -39.04
       objectReference: {fileID: 0}
     - target: {fileID: 6774328854279030292, guid: e96ff3416bb517e44b75eed3d8838473, type: 3}
       propertyPath: m_LocalPosition.z
@@ -35000,6 +35004,10 @@ PrefabInstance:
     - target: {fileID: 6774328854279030292, guid: e96ff3416bb517e44b75eed3d8838473, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7740712827267575824, guid: e96ff3416bb517e44b75eed3d8838473, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -41002,7 +41010,7 @@ Transform:
   m_GameObject: {fileID: 729248662}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.510456, y: -40.176975, z: -4.959021}
+  m_LocalPosition: {x: 8.135883, y: -37.739136, z: -4.959021}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -81267,7 +81275,7 @@ Transform:
   m_GameObject: {fileID: 2133621927}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.834117, y: -40.199135, z: -4.959021}
+  m_LocalPosition: {x: 8.135883, y: -37.739136, z: -4.959021}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -81575,6 +81583,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 567757799243365860, guid: d7362ce52165e9a4cb7f2309822f8ace, type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 567757799243365860, guid: d7362ce52165e9a4cb7f2309822f8ace, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -200055461
+      objectReference: {fileID: 0}
     - target: {fileID: 5099124792317962549, guid: d7362ce52165e9a4cb7f2309822f8ace, type: 3}
       propertyPath: m_LocalPosition.x
       value: 20
