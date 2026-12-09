@@ -1,4 +1,4 @@
-public interface IInteractables
+public interface IInteractable
 {
     void Interact();
     bool CanInteract();
