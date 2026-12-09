@@ -18,12 +18,13 @@ public class CharacterInfo : ScriptableObject
     public enum AbilityOneType
     {
         Unknown,
+        Punch,
+        Glide,
     }
 
     public enum AbilityTwoType
     {
         Unknown,
-        Glide,
     }
 
     public AttackType AttackForm = AttackType.Unknown;

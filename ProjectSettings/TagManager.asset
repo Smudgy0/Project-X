@@ -34,7 +34,7 @@ TagManager:
   - PlayerInteractor
   - Interactable
   - Destructable
-  - 
+  - DestructableWall
   - 
   - 
   - 

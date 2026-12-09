@@ -2,8 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Cinemachine;
-using Unity.Android.Gradle.Manifest;
-using UnityEditor.Rendering.LookDev;
 
 public class PlayerManager : MonoBehaviour
 {
@@ -62,6 +60,15 @@ public class PlayerManager : MonoBehaviour
     public Bullet bullet;
     public AttackChecker attackChecker;
 
+    // punch wall checks
+
+    public Transform punchPoint;
+    public LayerMask acceptedobjects;
+
+    //glide stats
+
+    public int glidetimer;
+    public bool gliding;
     private void Awake()
     {
         scoreSystem = FindAnyObjectByType<ScoreSystem>();
@@ -69,6 +76,8 @@ public class PlayerManager : MonoBehaviour
         attackChecker = FindAnyObjectByType<AttackChecker>();
         GUIM = FindAnyObjectByType<GameUIManager>();
         PSA = GetComponentInChildren <PlayerSpirteAnimator>();
+
+        gliding = false;
     }
     void Start()
     {
@@ -114,6 +123,48 @@ public class PlayerManager : MonoBehaviour
         if (value.canceled) { MovementDirection = value.ReadValue<Vector2>(); return; }
     }
 
+    public void OnAbilityOneUSe(InputAction.CallbackContext value)
+    {
+        if (value.performed)
+        {
+            if(ActiveCharater.AbilityOne == CharacterInfo.AbilityOneType.Punch)
+            {
+                Collider2D hit = Physics2D.OverlapCircle(punchPoint.position, 0.5f, acceptedobjects);
+                if (hit != null)
+                {
+                    if (hit.TryGetComponent(out PunchableWalls wallHit))
+                    {
+                        wallHit.TookHit();
+                    }
+
+                }
+            }
+
+            if (ActiveCharater.AbilityOne == CharacterInfo.AbilityOneType.Glide)
+            {
+                if(gliding == false)
+                {
+                    Glide();
+                }
+            }
+        }
+    }
+
+    public void Glide()
+    {
+        gliding = true;
+        rb.gravityScale = 0.1f;
+        StartCoroutine(GlideCooldown());
+    }
+
+    public IEnumerator GlideCooldown()
+    {
+        yield return new WaitForSeconds(glidetimer);
+        gliding = false;
+        //isJumping = true;
+        rb.gravityScale = 1;
+    }
+
     public void ResetMovementValues()
     {
         rb.linearVelocityX = 0;
@@ -123,6 +174,7 @@ public class PlayerManager : MonoBehaviour
     public void OnJump(InputAction.CallbackContext value)
     {
         if (isDead == true) { return; }
+        if (gliding) { return; }
         if (value.performed)
         {
             if (isJumping == true || isGrounded == false) { return; }
