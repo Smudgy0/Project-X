@@ -34095,6 +34095,10 @@ PrefabInstance:
       propertyPath: RespawnCameraContainer
       value: 
       objectReference: {fileID: 2055301260}
+    - target: {fileID: 1849852944213852293, guid: e96ff3416bb517e44b75eed3d8838473, type: 3}
+      propertyPath: PlayableCharacters.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3024388085366654948, guid: e96ff3416bb517e44b75eed3d8838473, type: 3}
       propertyPath: m_Name
       value: PlayerObject (1)
@@ -41153,11 +41157,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7785391777518775626, guid: fe5f121fa12a02641be9f3dfa4512006, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 91.56026
+      value: 91.69
       objectReference: {fileID: 0}
     - target: {fileID: 7785391777518775626, guid: fe5f121fa12a02641be9f3dfa4512006, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8127785
+      value: -0.84
       objectReference: {fileID: 0}
     - target: {fileID: 7785391777518775626, guid: fe5f121fa12a02641be9f3dfa4512006, type: 3}
       propertyPath: m_LocalPosition.z
