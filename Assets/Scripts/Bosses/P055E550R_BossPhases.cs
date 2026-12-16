@@ -11,7 +11,7 @@ public class P055E550R_BossPhases : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        bossCurrentHealth = bossMaxHealth
+        bossCurrentHealth = bossMaxHealth;
     }
 
     // Update is called once per frame
@@ -19,17 +19,17 @@ public class P055E550R_BossPhases : MonoBehaviour
     {
         if(bossCurrentHealth > bossSecondPhaseHealth)
         {
-            public void PhaseOne()
+            PhaseOne();
         }
         if(bossCurrentHealth == bossSecondPhaseHealth)
         {
-            public void PhaseTwo()
+            PhaseTwo();
         }
         if(bossCurrentHealth == bossThirdPhaseHealth)
         {
-            public void PhaseThree()
+           PhaseThree();
         }
-        if(bossCurrentHealth = 0)
+        if(bossCurrentHealth == 0)
         {
             //boss defeated
         }
