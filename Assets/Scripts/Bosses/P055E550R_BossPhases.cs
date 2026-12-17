@@ -8,8 +8,8 @@ public class P055E550R_BossPhases : MonoBehaviour
     public int bossThirdPhaseHealth;
     public int bossDamage;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    void Awake()
     {
         bossCurrentHealth = bossMaxHealth;
     }
@@ -17,7 +17,7 @@ public class P055E550R_BossPhases : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(bossCurrentHealth > bossSecondPhaseHealth)
+        if (bossCurrentHealth > bossSecondPhaseHealth)
         {
             PhaseOne();
         }
@@ -31,8 +31,14 @@ public class P055E550R_BossPhases : MonoBehaviour
         }
         if(bossCurrentHealth == 0)
         {
-            //boss defeated
+            Destroy(this.gameObject);
         }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        Debug.Log("EnemyTakesDamage");
+        bossCurrentHealth -= damage;
     }
 
     public void PhaseOne()

@@ -60,6 +60,10 @@ public class AttackChecker : MonoBehaviour
                         {
                             Object.Hit();
                         }
+                        if(hit.TryGetComponent(out P055E550R_BossPhases bossCurrentHealth))
+                        {
+                            bossCurrentHealth.TakeDamage(playerDamage);
+                        }
 
                     }
                     PSA.RunMeleeAnim(); // Melee Animation trigger
