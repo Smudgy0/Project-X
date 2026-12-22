@@ -7,28 +7,19 @@ public class P055E550R_BossPhases : MonoBehaviour
     public int bossSecondPhaseHealth;
     public int bossThirdPhaseHealth;
     public int bossDamage;
+    public GameObject bulletPrefab;
+    public int ReloadTimer;
 
 
     void Awake()
     {
         bossCurrentHealth = bossMaxHealth;
+        InvokeRepeating("PhaseOne", 0, ReloadTimer);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (bossCurrentHealth > bossSecondPhaseHealth)
-        {
-            PhaseOne();
-        }
-        if(bossCurrentHealth == bossSecondPhaseHealth)
-        {
-            PhaseTwo();
-        }
-        if(bossCurrentHealth == bossThirdPhaseHealth)
-        {
-           PhaseThree();
-        }
         if(bossCurrentHealth == 0)
         {
             Destroy(this.gameObject);
@@ -43,16 +34,7 @@ public class P055E550R_BossPhases : MonoBehaviour
 
     public void PhaseOne()
     {
-      
-    }
-    
-    public void PhaseTwo()
-    {
-
-    }
-
-    public void PhaseThree()
-    {
-      
+        GameObject bulletClone = Instantiate(bulletPrefab, transform.position, transform.rotation);
+        Destroy(bulletClone, 10f);
     }
 }
