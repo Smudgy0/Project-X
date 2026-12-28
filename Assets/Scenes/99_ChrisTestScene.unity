@@ -42361,9 +42361,8 @@ MonoBehaviour:
   bossMaxHealth: 30
   bossSecondPhaseHealth: 20
   bossThirdPhaseHealth: 10
-  bossDamage: 0
+  bossDamage: 1
   bulletPrefab: {fileID: 5100879715561265885, guid: c5a29eea56ff66649bd0b4226fa1c4f1, type: 3}
-  ReloadTimer: 3
 --- !u!61 &528216508
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -42394,11 +42393,11 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.010040283, y: -0.5878601}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -42408,7 +42407,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.4375, y: 3.875}
+  m_Size: {x: 1.8546753, y: 2.6992798}
   m_EdgeRadius: 0
 --- !u!212 &528216509
 SpriteRenderer:
@@ -42489,13 +42488,13 @@ Rigidbody2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 528216506}
   m_BodyType: 0
-  m_Simulated: 0
+  m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -42506,7 +42505,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 7
+  m_Constraints: 4
 --- !u!4 &538775645 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7785391777518775626, guid: fe5f121fa12a02641be9f3dfa4512006, type: 3}
@@ -85172,11 +85171,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fe5f121fa12a02641be9f3dfa4512006, type: 3}
---- !u!4 &1606369767 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6774328854279030292, guid: e96ff3416bb517e44b75eed3d8838473, type: 3}
-  m_PrefabInstance: {fileID: 300052673}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1632257312 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7785391777518775626, guid: fe5f121fa12a02641be9f3dfa4512006, type: 3}
@@ -86691,7 +86685,7 @@ MonoBehaviour:
   m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
-    TrackingTarget: {fileID: 1606369767}
+    TrackingTarget: {fileID: 0}
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:

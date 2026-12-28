@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class P055E550R_BossPhases : MonoBehaviour
@@ -8,21 +10,56 @@ public class P055E550R_BossPhases : MonoBehaviour
     public int bossThirdPhaseHealth;
     public int bossDamage;
     public GameObject bulletPrefab;
-    public int ReloadTimer;
+    private Rigidbody2D rb;
+    //private PlayerHealthScript playerLocation;
+    //private P055E550R_Bullet bullet;
+    //private RangedEnemyMovement rangedEnemyMovement;
 
 
     void Awake()
     {
+        rb = GetComponent<Rigidbody2D>();
         bossCurrentHealth = bossMaxHealth;
-        InvokeRepeating("PhaseOne", 0, ReloadTimer);
+        StartCoroutine(PhaseOne());
+        //playerLocation = FindAnyObjectByType<PlayerHealthScript>();
+        //bullet = FindAnyObjectByType<P055E550R_Bullet>();
+        //rangedEnemyMovement = FindAnyObjectByType<RangedEnemyMovement>();
     }
 
-    // Update is called once per frame
-    void Update()
+    IEnumerator PhaseOne()
     {
-        if(bossCurrentHealth == 0)
+        GameObject bulletClone = Instantiate(bulletPrefab, transform.position, transform.rotation);
+        Destroy(bulletClone, 10f);
+        yield return new WaitForSeconds(5f);
+        if (bossCurrentHealth == bossSecondPhaseHealth)
         {
-            Destroy(this.gameObject);
+            StartCoroutine(PhaseTwo());
+        }
+        else
+        {
+            StartCoroutine(PhaseOne());
+        }
+    }
+
+    IEnumerator PhaseTwo()
+    {
+        yield return new WaitForSeconds(0.5f);
+        if (bossCurrentHealth == bossThirdPhaseHealth)
+        {
+            StartCoroutine(PhaseThree());
+        }
+        else
+        {
+            StartCoroutine(PhaseTwo());
+        }
+    }
+
+    IEnumerator PhaseThree()
+    {
+        yield return new WaitForSeconds(0.5f);
+        if (bossCurrentHealth <= 0)
+        {
+            gameObject.SetActive(false);
         }
     }
 
@@ -30,11 +67,5 @@ public class P055E550R_BossPhases : MonoBehaviour
     {
         Debug.Log("EnemyTakesDamage");
         bossCurrentHealth -= damage;
-    }
-
-    public void PhaseOne()
-    {
-        GameObject bulletClone = Instantiate(bulletPrefab, transform.position, transform.rotation);
-        Destroy(bulletClone, 10f);
     }
 }
