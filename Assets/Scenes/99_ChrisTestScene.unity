@@ -8562,6 +8562,11 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!4 &83651458 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6774328854279030292, guid: e96ff3416bb517e44b75eed3d8838473, type: 3}
+  m_PrefabInstance: {fileID: 300052673}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &107102668 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5099124792317962549, guid: d7362ce52165e9a4cb7f2309822f8ace, type: 3}
@@ -42362,7 +42367,11 @@ MonoBehaviour:
   bossSecondPhaseHealth: 20
   bossThirdPhaseHealth: 10
   bossDamage: 1
-  bulletPrefab: {fileID: 5100879715561265885, guid: c5a29eea56ff66649bd0b4226fa1c4f1, type: 3}
+  bulletPrefab: {fileID: 4884818100728417021, guid: 67200676e235fd2488fccacba3cadd72, type: 3}
+  phase2: {fileID: 21300000, guid: 62eae99fac2fcf946b859d4601b36fbc, type: 3}
+  phase3: {fileID: 21300000, guid: c10bf84d3084e2d46a566c12322736ca, type: 3}
+  speed: 1
+  direction: {x: 0, y: 0, z: 0}
 --- !u!61 &528216508
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -86685,7 +86694,7 @@ MonoBehaviour:
   m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
-    TrackingTarget: {fileID: 0}
+    TrackingTarget: {fileID: 83651458}
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:

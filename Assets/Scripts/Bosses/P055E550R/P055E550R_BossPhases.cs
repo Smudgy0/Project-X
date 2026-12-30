@@ -10,8 +10,13 @@ public class P055E550R_BossPhases : MonoBehaviour
     public int bossThirdPhaseHealth;
     public int bossDamage;
     public GameObject bulletPrefab;
+    public Sprite phase2;
+    public Sprite phase3;
+    public float speed;
+    public Vector3 direction = Vector3.zero;
     private Rigidbody2D rb;
-    //private PlayerHealthScript playerLocation;
+    private SpriteRenderer spriteRenderer;
+    private PlayerHealthScript playerLocation;
     //private P055E550R_Bullet bullet;
     //private RangedEnemyMovement rangedEnemyMovement;
 
@@ -19,9 +24,10 @@ public class P055E550R_BossPhases : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         bossCurrentHealth = bossMaxHealth;
         StartCoroutine(PhaseOne());
-        //playerLocation = FindAnyObjectByType<PlayerHealthScript>();
+        playerLocation = FindAnyObjectByType<PlayerHealthScript>();
         //bullet = FindAnyObjectByType<P055E550R_Bullet>();
         //rangedEnemyMovement = FindAnyObjectByType<RangedEnemyMovement>();
     }
@@ -31,7 +37,7 @@ public class P055E550R_BossPhases : MonoBehaviour
         GameObject bulletClone = Instantiate(bulletPrefab, transform.position, transform.rotation);
         Destroy(bulletClone, 10f);
         yield return new WaitForSeconds(5f);
-        if (bossCurrentHealth == bossSecondPhaseHealth)
+        if (bossCurrentHealth <= bossSecondPhaseHealth)
         {
             StartCoroutine(PhaseTwo());
         }
@@ -43,8 +49,12 @@ public class P055E550R_BossPhases : MonoBehaviour
 
     IEnumerator PhaseTwo()
     {
-        yield return new WaitForSeconds(0.5f);
-        if (bossCurrentHealth == bossThirdPhaseHealth)
+        spriteRenderer.sprite = phase2;
+        direction.x = Random.Range(-2, 2);
+        direction.y = Random.Range(-2, 2);
+        transform.position += direction * speed;
+        yield return new WaitForSeconds(3f);
+        if (bossCurrentHealth <= bossThirdPhaseHealth)
         {
             StartCoroutine(PhaseThree());
         }
@@ -56,6 +66,7 @@ public class P055E550R_BossPhases : MonoBehaviour
 
     IEnumerator PhaseThree()
     {
+        spriteRenderer.sprite = phase3;
         yield return new WaitForSeconds(0.5f);
         if (bossCurrentHealth <= 0)
         {
