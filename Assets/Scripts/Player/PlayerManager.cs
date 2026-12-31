@@ -84,8 +84,9 @@ public class PlayerManager : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0;
 
-        PlayerMoveSpeed = PlayableCharacters[CharacterSelected].thisCharacterMoveSpeed;
-        PlayerJumpHeight = PlayableCharacters[CharacterSelected].thisCharacterJumpSpeed;
+        //reactivate this when we add more than one player
+        //PlayerMoveSpeed = PlayableCharacters[CharacterSelected].thisCharacterMoveSpeed;
+        //PlayerJumpHeight = PlayableCharacters[CharacterSelected].thisCharacterJumpSpeed;
 
         isDead = false;
     }
