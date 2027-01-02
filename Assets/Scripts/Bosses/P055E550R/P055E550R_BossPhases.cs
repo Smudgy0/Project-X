@@ -8,11 +8,12 @@ public class P055E550R_BossPhases : MonoBehaviour
     public int bossMaxHealth;
     public int bossSecondPhaseHealth;
     public int bossThirdPhaseHealth;
-    public int bossDamage;
     public GameObject bulletPrefab;
     public Sprite phase2;
     public Sprite phase3;
     public float speed;
+    public GameObject leftClawPhase2;
+    public GameObject rightClawPhase2;
     public Vector3 direction = Vector3.zero;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
@@ -53,6 +54,12 @@ public class P055E550R_BossPhases : MonoBehaviour
         direction.x = Random.Range(-2, 2);
         direction.y = Random.Range(-2, 2);
         transform.position += direction * speed;
+        yield return new WaitForSeconds(1f);
+        leftClawPhase2.active = true;
+        rightClawPhase2.active = true;
+        yield return new WaitForSeconds(2f);
+        leftClawPhase2.active = false;
+        rightClawPhase2.active = false;
         yield return new WaitForSeconds(3f);
         if (bossCurrentHealth <= bossThirdPhaseHealth)
         {
